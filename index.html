@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>比个耶美甲工作室 · 工作台</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: #f9f5f0;  /* 温暖奶白底 */
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .workbuddy-card {
+      max-width: 480px;
+      width: 100%;
+      background: #fffcf9;
+      border-radius: 32px;
+      box-shadow: 0 12px 30px rgba(190, 160, 140, 0.12);
+      padding: 24px 20px 32px;
+      transition: all 0.2s;
+      border: 1px solid #f0e6de;
+    }
+
+    /* 头部：工作室名称 + 小标签 */
+    .studio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .studio-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .studio-name h1 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #4d3e35;
+      letter-spacing: 0.5px;
+    }
+    .studio-name .badge {
+      background: #e6d7cc;
+      color: #4d3e35;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 30px;
+      margin-left: 4px;
+    }
+    .studio-motto {
+      font-size: 13px;
+      color: #9b887b;
+      background: #f2ebe5;
+      padding: 6px 14px;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    /* 统计卡片行 (预约/会员/款式) */
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      background: #f7f0ea;
+      border-radius: 24px;
+      padding: 10px 12px;
+      flex: 1;
+      min-width: 70px;
+      text-align: center;
+      transition: 0.1s ease;
+      border: 1px solid #ede3db;
+    }
+    .stat-item .number {
+      font-size: 26px;
+      font-weight: 550;
+      color: #3d332b;
+      line-height: 1.2;
+    }
+    .stat-item .label {
+      font-size: 12px;
+      color: #7f6c5e;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+    }
+    .stat-item.highlight {
+      background: #e9dad1;
+      border-color: #dccbc0;
+    }
+
+    /* 板块卡片通用 */
+    .section-card {
+      background: #fcf8f5;
+      border-radius: 28px;
+      padding: 18px 16px 20px;
+      margin-bottom: 22px;
+      border: 1px solid #eee4db;
+      box-shadow: 0 2px 6px rgba(180, 150, 130, 0.04);
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .section-title h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #3f332b;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title .more-link {
+      font-size: 13px;
+      color: #a48572;
+      background: #efe6df;
+      padding: 4px 12px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 450;
+    }
+
+    /* ----- 预约板块 ----- */
+    .appt-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .appt-date-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f5eee9;
+      padding: 10px 14px;
+      border-radius: 40px;
+    }
+    .appt-date {
+      font-weight: 500;
+      color: #3d2e25;
+      font-size: 15px;
+    }
+    .appt-slots {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .slot {
+      background: white;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 450;
+      color: #3f332b;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+      border: 1px solid #e2d4ca;
+      transition: all 0.1s;
+      cursor: default;
+    }
+    .slot.available {
+      background: #ede1d8;
+      border-color: #d6c3b6;
+    }
+    .slot.booked {
+      background: #e8ddd5;
+      color: #9b877a;
+      border-color: #d6c3b6;
+      opacity: 0.7;
+      text-decoration: line-through 1px rgba(120, 90, 70, 0.2);
+    }
+    .slot.limited {
+      background: #f9efe8;
+      border-color: #dccbc0;
+    }
+    .slot.selected {
+      background: #dccbc0;
+      border-color: #b39788;
+      font-weight: 500;
+    }
+    .appt-hint {
+      font-size: 12px;
+      color: #8f7b6d;
+      margin-top: 6px;
+      padding-left: 8px;
+    }
+    .appt-control {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .appt-control select, .appt-control button {
+      background: white;
+      border: 1px solid #ddd0c5;
+      border-radius: 40px;
+      padding: 8px 16px;
+      font-size: 13px;
+      color: #3d2e25;
+      background: #f7f0ea;
+      cursor: pointer;
+      transition: 0.1s;
+      outline: none;
+  
