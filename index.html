@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>比个耶美甲工作室 · 工作台</title>
   <style>
     * {
@@ -12,7 +12,7 @@
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
     }
     body {
-      background: #f9f5f0;  /* 温暖奶白底 */
+      background: #f9f5f0;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -26,11 +26,10 @@
       border-radius: 32px;
       box-shadow: 0 12px 30px rgba(190, 160, 140, 0.12);
       padding: 24px 20px 32px;
-      transition: all 0.2s;
       border: 1px solid #f0e6de;
     }
 
-    /* 头部：工作室名称 + 小标签 */
+    /* 头部 */
     .studio-header {
       display: flex;
       justify-content: space-between;
@@ -56,7 +55,6 @@
       font-weight: 500;
       padding: 2px 10px;
       border-radius: 30px;
-      margin-left: 4px;
     }
     .studio-motto {
       font-size: 13px;
@@ -68,7 +66,7 @@
       white-space: nowrap;
     }
 
-    /* 统计卡片行 (预约/会员/款式) */
+    /* 统计卡片 */
     .stats-row {
       display: flex;
       justify-content: space-between;
@@ -83,7 +81,6 @@
       flex: 1;
       min-width: 70px;
       text-align: center;
-      transition: 0.1s ease;
       border: 1px solid #ede3db;
     }
     .stat-item .number {
@@ -95,7 +92,6 @@
     .stat-item .label {
       font-size: 12px;
       color: #7f6c5e;
-      letter-spacing: 0.4px;
       margin-top: 2px;
     }
     .stat-item.highlight {
@@ -103,7 +99,7 @@
       border-color: #dccbc0;
     }
 
-    /* 板块卡片通用 */
+    /* 板块卡片 */
     .section-card {
       background: #fcf8f5;
       border-radius: 28px;
@@ -122,7 +118,6 @@
       font-size: 18px;
       font-weight: 600;
       color: #3f332b;
-      letter-spacing: 0.3px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -137,7 +132,7 @@
       font-weight: 450;
     }
 
-    /* ----- 预约板块 ----- */
+    /* 预约 */
     .appt-grid {
       display: flex;
       flex-direction: column;
@@ -150,6 +145,8 @@
       background: #f5eee9;
       padding: 10px 14px;
       border-radius: 40px;
+      flex-wrap: wrap;
+      gap: 6px;
     }
     .appt-date {
       font-weight: 500;
@@ -168,9 +165,7 @@
       font-size: 13px;
       font-weight: 450;
       color: #3f332b;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
       border: 1px solid #e2d4ca;
-      transition: all 0.1s;
       cursor: default;
     }
     .slot.available {
@@ -183,10 +178,6 @@
       border-color: #d6c3b6;
       opacity: 0.7;
       text-decoration: line-through 1px rgba(120, 90, 70, 0.2);
-    }
-    .slot.limited {
-      background: #f9efe8;
-      border-color: #dccbc0;
     }
     .slot.selected {
       background: #dccbc0;
@@ -215,6 +206,369 @@
       color: #3d2e25;
       background: #f7f0ea;
       cursor: pointer;
-      transition: 0.1s;
       outline: none;
-  
+    }
+    .appt-control button {
+      background: #dccbc0;
+      border-color: #cbb7a9;
+      font-weight: 450;
+    }
+    .appt-control button:active {
+      background: #cbb7a9;
+    }
+    .appt-feedback {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #6b5b4e;
+      background: #f1e8e1;
+      padding: 4px 14px;
+      border-radius: 40px;
+      display: inline-block;
+    }
+
+    /* 会员 */
+    .member-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .member-row input {
+      flex: 1 1 100px;
+      background: #fcf8f5;
+      border: 1px solid #e5d8ce;
+      border-radius: 40px;
+      padding: 8px 14px;
+      font-size: 14px;
+      color: #2f251f;
+      outline: none;
+    }
+    .member-row input::placeholder {
+      color: #b6a394;
+    }
+    .member-row button {
+      background: #dccbc0;
+      border: none;
+      border-radius: 40px;
+      padding: 8px 18px;
+      font-weight: 450;
+      color: #2f251f;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid #ceb9ab;
+    }
+    .member-list {
+      margin-top: 6px;
+      background: #f6eee8;
+      border-radius: 24px;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: #3d2e25;
+    }
+    .member-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed #e2d2c6;
+    }
+    .member-item:last-child {
+      border-bottom: 0;
+    }
+    .member-balance {
+      font-weight: 500;
+      color: #5d4a3b;
+    }
+
+    /* 款式 */
+    .style-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .style-category {
+      background: #f6eee8;
+      border-radius: 24px;
+      padding: 10px 14px;
+    }
+    .style-category h4 {
+      font-size: 15px;
+      font-weight: 500;
+      color: #4f3d32;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .style-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .style-links a {
+      background: white;
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 13px;
+      color: #3f332b;
+      text-decoration: none;
+      border: 1px solid #dacbc0;
+      transition: 0.1s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .style-links a:active {
+      background: #ede1d8;
+    }
+    .style-gallery {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .style-gallery span {
+      background: #e2d4ca;
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 13px;
+      color: #3d2e25;
+      background: #eee3db;
+    }
+
+    .footnote {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #a08778;
+      text-align: center;
+      border-top: 1px solid #eee4db;
+      padding-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footnote span {
+      background: #f5eee9;
+      padding: 2px 12px;
+      border-radius: 40px;
+    }
+
+    @media (max-width: 400px) {
+      .stats-row .stat-item .number { font-size: 22px; }
+      .appt-date-row { flex-wrap: wrap; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+<div class="workbuddy-card" id="app">
+  <!-- 头部 -->
+  <div class="studio-header">
+    <div class="studio-name">
+      <h1>💅 比个耶</h1>
+      <span class="badge">美甲工作室</span>
+    </div>
+    <div class="studio-motto">✨ 用心对待每一个顾客</div>
+  </div>
+
+  <!-- 统计卡片 -->
+  <div class="stats-row">
+    <div class="stat-item"><div class="number">7</div><div class="label">预约登记</div></div>
+    <div class="stat-item highlight"><div class="number">4</div><div class="label">会员登记</div></div>
+    <div class="stat-item"><div class="number">0</div><div class="label">款式收藏</div></div>
+    <div class="stat-item"><div class="number">1</div><div class="label">美甲师</div></div>
+  </div>
+
+  <!-- ===== 预约 ===== -->
+  <div class="section-card">
+    <div class="section-title">
+      <h2>📅 预约</h2>
+      <span class="more-link">2026年8月</span>
+    </div>
+    <div class="appt-grid">
+      <div class="appt-date-row">
+        <span class="appt-date">8月2日 (日)</span>
+        <div class="appt-slots">
+          <span class="slot available">上午</span>
+          <span class="slot booked">下午①</span>
+          <span class="slot selected">下午②</span>
+        </div>
+      </div>
+      <div class="appt-date-row">
+        <span class="appt-date">8月7日 (五)</span>
+        <div class="appt-slots">
+          <span class="slot available">上午</span>
+          <span class="slot available">下午①</span>
+          <span class="slot available">下午②</span>
+        </div>
+      </div>
+      <div class="appt-hint">⏰ 上午仅1个名额 · 下午可预约2位</div>
+      <div class="appt-control">
+        <select id="dateSelect">
+          <option value="8-2">8月2日 (日)</option>
+          <option value="8-7" selected>8月7日 (五)</option>
+          <option value="8-14">8月14日 (五)</option>
+          <option value="8-21">8月21日 (五)</option>
+        </select>
+        <select id="slotSelect">
+          <option value="上午">上午 (仅1位)</option>
+          <option value="下午①">下午①</option>
+          <option value="下午②">下午②</option>
+        </select>
+        <button id="bookBtn">📌 预约</button>
+        <span id="feedbackMsg" class="appt-feedback">今日可约</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 会员 ===== -->
+  <div class="section-card">
+    <div class="section-title">
+      <h2>👤 会员</h2>
+      <span class="more-link">余额 · 明细</span>
+    </div>
+    <div class="member-row">
+      <input type="text" placeholder="姓名" id="memberName" value="Luna">
+      <input type="text" placeholder="联系方式" id="memberContact" value="南昌 · 关注">
+      <button id="addMemberBtn">➕ 登记</button>
+    </div>
+    <div class="member-list" id="memberList">
+      <div class="member-item"><span>Luna · 南昌</span><span class="member-balance">余额: ¥358</span></div>
+      <div class="member-item"><span>小美 · 139****2210</span><span class="member-balance">余额: ¥220</span></div>
+      <div class="member-item"><span>阿雅 · 189****4532</span><span class="member-balance">余额: ¥580</span></div>
+    </div>
+    <div style="margin-top: 6px; font-size: 13px; color:#8f7b6d; display: flex; gap: 12px; flex-wrap: wrap;">
+      <span>💸 扣款明细: Luna -¥78 (8.2) </span>
+      <span>小美 -¥128 (8.1)</span>
+    </div>
+  </div>
+
+  <!-- ===== 款式 ===== -->
+  <div class="section-card" style="margin-bottom: 10px;">
+    <div class="section-title">
+      <h2>🖼️ 款式</h2>
+      <span class="more-link">客照 · 传送门</span>
+    </div>
+    <div class="style-grid">
+      <div class="style-category">
+        <h4>📸 客照分享</h4>
+        <div class="style-gallery">
+          <span>🌸 粉黛渐变</span>
+          <span>✨ 猫眼星光</span>
+          <span>🍑 蜜桃裸色</span>
+          <span>🌊 海洋贝壳</span>
+        </div>
+        <div style="margin-top: 6px; font-size: 13px; color:#6b5b4e;">近期作品 · 8月2日更新</div>
+      </div>
+      <div class="style-category">
+        <h4>🔗 网络款式 · 传送门</h4>
+        <div class="style-links">
+          <a href=" " target="_blank">📕 小红书 · 美甲灵感</a >
+          <a href="#" target="_blank">🎵 抖音 · 爆款款式</a >
+          <a href="#" target="_blank">📌 更多款式</a >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footnote">
+    <span>📆 2026年8月</span>
+    <span>📌 空余日期 24</span>
+    <span>👥 客户数 5</span>
+  </div>
+  <div style="margin-top: 12px; font-size: 12px; color:#b6a394; text-align: center; border-top: 1px solid #eee4db; padding-top: 12px;">
+    <span>💬 美甲预约工作台分享 · 我自己优化了好久的工...</span>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const dateSelect = document.getElementById('dateSelect');
+    const slotSelect = document.getElementById('slotSelect');
+    const bookBtn = document.getElementById('bookBtn');
+    const feedback = document.getElementById('feedbackMsg');
+
+    const bookings = {
+      '8-2': { '上午': true, '下午①': true, '下午②': false },
+      '8-7': { '上午': false, '下午①': false, '下午②': false },
+      '8-14': { '上午': false, '下午①': false, '下午②': false },
+      '8-21': { '上午': false, '下午①': false, '下午②': false },
+    };
+
+    function updateSlotStatus(dateKey) {
+      const slots = bookings[dateKey] || { '上午': false, '下午①': false, '下午②': false };
+      const am = slots['上午'] ? '已被预约' : '可约';
+      const p1 = slots['下午①'] ? '已被预约' : '可约';
+      const p2 = slots['下午②'] ? '已被预约' : '可约';
+      feedback.innerText = `上午: ${am}  · 下午①: ${p1} · 下午②: ${p2}`;
+      return slots;
+    }
+
+    function handleBooking() {
+      const dateKey = dateSelect.value;
+      const slot = slotSelect.value;
+      const slots = bookings[dateKey] || { '上午': false, '下午①': false, '下午②': false };
+
+      if (slots[slot] === true) {
+        feedback.innerText = `⛔ 该时段已被预约，请选择其他时段`;
+        return;
+      }
+      if (slot === '上午' && slots['上午'] === true) {
+        feedback.innerText = `⛔ 上午名额已满，仅1位`;
+        return;
+      }
+      slots[slot] = true;
+      bookings[dateKey] = slots;
+      feedback.innerText = `✅ 预约成功！ (${slot})`;
+      updateSlotStatus(dateKey);
+    }
+
+    function initFeedback() {
+      const dateKey = dateSelect.value;
+      updateSlotStatus(dateKey);
+    }
+
+    dateSelect.addEventListener('change', function() {
+      updateSlotStatus(this.value);
+    });
+
+    bookBtn.addEventListener('click', handleBooking);
+
+    document.getElementById('addMemberBtn').addEventListener('click', function() {
+      const name = document.getElementById('memberName').value.trim() || '新会员';
+      const contact = document.getElementById('memberContact').value.trim() || '未留联系方式';
+      const list = document.getElementById('memberList');
+      const newItem = document.createElement('div');
+      newItem.className = 'member-item';
+      newItem.innerHTML = `<span>${name} · ${contact}</span><span class="member-balance">余额: ¥0</span>`;
+      list.appendChild(newItem);
+      const countEl = document.querySelector('.stat-item.highlight .number');
+      let current = parseInt(countEl.innerText, 10);
+      if (!isNaN(current)) {
+        countEl.innerText = current + 1;
+      }
+    });
+
+    document.querySelectorAll('.style-links a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        alert('🔗 传送门跳转至: ' + this.innerText.trim() + ' (模拟)');
+      });
+    });
+
+    initFeedback();
+
+    document.querySelectorAll('.appt-slots .slot').forEach(slot => {
+      slot.addEventListener('click', function() {
+        const txt = this.innerText.trim();
+        if (this.classList.contains('booked')) {
+          feedback.innerText = `⏳ ${txt} 已被预约`;
+        } else {
+          feedback.innerText = `👉 点击「预约」按钮可预定 ${txt}`;
+        }
+      });
+    });
+
+  })();
+</script>
+</body>
+</html>
